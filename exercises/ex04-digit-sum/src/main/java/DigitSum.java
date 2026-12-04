@@ -20,8 +20,21 @@ public class DigitSum {
      * @param n any int
      * @return the sum of its decimal digits
      */
-    public static int digitSum(int n) {
-        // TODO: complete
-        return 0;
+    public static int digitSum(int n)
+    {
+        if (n<0){
+            n=-1*n;
+        }
+        else if (n==0){
+            return 0;
+        }
+        int total =0;
+        int pow = 10;
+        while (n!=0)
+        {
+            total += n % pow;
+            n/=10;
+        }
+        return total;
     }
 }
