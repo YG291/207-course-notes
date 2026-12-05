@@ -16,6 +16,7 @@ import java.util.Iterator;
  *
  * Relevant reading: Chapter 7. Collections.
  */
+import java.util.NoSuchElementException;
 public class Week implements Iterable<String> {
 
   private final String[] days = {
@@ -32,6 +33,31 @@ public class Week implements Iterable<String> {
     return days[i];
   }
 
+  public class WeekIterator implements Iterator<String>
+  {
+    public final String[] week;
+    private int index = 0;
+
+    public WeekIterator(String[] days)
+    {
+      this.week = days;
+    }
+
+    public boolean hasNext()
+    {
+      return 0<=index && index<week.length;
+    }
+    public String next()
+    {
+      if (0<=index && index<week.length) {
+        String day = week[index];
+        index++;
+        return day;
+      }
+      throw new NoSuchElementException();
+    }
+  }
+
   @Override
   public Iterator<String> iterator() {
     // TODO: return an Iterator<String> that yields days[0], days[1], ... in
@@ -40,8 +66,9 @@ public class Week implements Iterable<String> {
     //         - hasNext() reports whether any days remain;
     //         - next() returns the next day and advances, or throws
     //           java.util.NoSuchElementException if none remain.
-    //       Replace the empty iterator below with an instance of your class.
-    return Collections.emptyIterator();
+    //       Replace the empty iterator below with an instance of your class
+    Iterator<String> i = new WeekIterator(days);
+    return i;
   }
 
   /** Prints each day of the week, one per line. */
