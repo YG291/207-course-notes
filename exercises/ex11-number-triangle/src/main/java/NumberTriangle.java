@@ -109,7 +109,30 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+
+    //idea: do it recursively. we will basically truncate the first element of the path, then
+    //call retrieve on the left or right subtree (assuming it is not empty)
+    if (path.isEmpty())
+    {
+      return getRoot();
+    }
+    if (path.charAt(0) == 'l')
+    {
+      if (this.left == null)
+      {
+        return getRoot();
+      }
+      return this.left.retrieve(path.substring(1));
+    }
+    if (path.charAt(0) == 'r')
+    {
+      if (this.right == null)
+      {
+        return getRoot();
+      }
+      return this.right.retrieve(path.substring(1));
+    }
+    return getRoot();
   }
 
   /**
