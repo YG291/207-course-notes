@@ -103,12 +103,6 @@ public class NumberTriangle {
    * @return the root value at the location indicated by path
    */
   public int retrieve(String path) {
-    // TODO: walk the path one character at a time, starting from this object.
-    //       For each character, move to the left child (if it is 'l') or the
-    //       right child (if it is 'r'). When the path runs out, return the root
-    //       value of wherever you ended up. An empty path means "stay here".
-    //       Hint: String#charAt(int) and String#length() are all you need for the
-    //       iterative version; a recursive version can use String#substring(1).
 
     //idea: do it recursively. we will basically truncate the first element of the path, then
     //call retrieve on the left or right subtree (assuming it is not empty)
@@ -190,24 +184,37 @@ public class NumberTriangle {
     // of the "APIs, JSON, and Files" chapter.
     BufferedReader br = Files.newBufferedReader(Path.of(fname));
 
-    // TODO: define any variables that you want to use to keep track of things
-    //       between iterations of the loop below (for example, the row of
-    //       NumberTriangle objects that you built on the previous iteration).
+    NumberTriangle[] prevTriangles = new NumberTriangle[0];
+    NumberTriangle[] currTriangles = new NumberTriangle[0];
+    int numTrianglesPrev=0;
+    int numTriangles=0;
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
-
     String line = br.readLine();
+    int counter = 0;
     while (line != null) {
+      String[] readLine = line.split(" ");
+      numTriangles = readLine.length;
+      currTriangles = new NumberTriangle[numTriangles];
+      for (int i=0; i<numTriangles; i++)
+      {
+        currTriangles[i] = new NumberTriangle(Integer.parseInt(readLine[i]));
+      }
 
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
+      if(counter == 0)
+      {
+        top = currTriangles[0];
+      }
 
-      // TODO: process the line. Splitting it on spaces gives you the numbers in
-      //       this row; make a NumberTriangle for each one, then wire this row up
-      //       as the children of the previous row. Remember the aliasing: the
-      //       right child of one node is the left child of the next node over.
+      for(int i=0; i<numTrianglesPrev; i++)
+      {
+        prevTriangles[i].left = currTriangles[i];
+        prevTriangles[i].right = currTriangles[i+1];
+      }
+      prevTriangles = currTriangles;
+      numTrianglesPrev = numTriangles;
+      counter++;
 
       // read the next line
       line = br.readLine();
