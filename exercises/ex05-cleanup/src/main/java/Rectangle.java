@@ -1,3 +1,7 @@
+/**
+ * Exercise Cleanup
+ */
+
 public class Rectangle {
   /**
    * Represents a rectangle with a width and height.
