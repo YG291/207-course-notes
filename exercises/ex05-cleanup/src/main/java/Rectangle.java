@@ -1,5 +1,5 @@
 /**
- * Exercise Cleanup
+ * Exercise Cleanup.
  */
 
 public class Rectangle {
