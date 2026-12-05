@@ -1,10 +1,7 @@
 import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,13 +29,38 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel();
+    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+    JPanel firstNamePanel = new JPanel();
+    firstNamePanel.add(new JLabel("First name:"));
+
+    JTextField firstNameTextField = new JTextField(12);
+    firstNamePanel.add(firstNameTextField);
+    panel.add(firstNamePanel);
+
+    JPanel lastNamePanel = new JPanel();
+    lastNamePanel.add(new JLabel("Last name:"));
+
+    JTextField lastNameTextField = new JTextField(12);
+    lastNamePanel.add(lastNameTextField);
+    panel.add(lastNamePanel);
+
+    JPanel buttonPanel = new JPanel();
+
+    JButton cancelButton = new JButton("Cancel");
+    cancelButton.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            firstNameTextField.setText("");
+            lastNameTextField.setText("");
+        }
+    });
+    buttonPanel.add(new JButton("Submit"));
+
+    buttonPanel.add(cancelButton);
+    panel.add(buttonPanel);
+
     return panel;
   }
 
